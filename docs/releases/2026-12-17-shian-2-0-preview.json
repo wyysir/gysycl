@@ -1,0 +1,31 @@
+{
+  "name": "食安链 2.0 完整交互演示稿",
+  "scope": "通过现有云服务器发布独立的静态预览。项目、供应商和总部端使用模拟数据。",
+  "published_at": "2026-12-17T21:52:22+08:00",
+  "tag": "release/2026-12-17-shian-2-0-preview",
+  "artifact": {
+    "local": "outputs/shian-ui-full-20261217/index.html",
+    "bytes": 526551,
+    "sha256": "110b37005b15865f5a7319903b3c9ff527073ff1c042d5c65dcf1d69743ffb2f",
+    "source_archive": "outputs/本地发布留档/shian-2-0-preview-2026-12-17.tar.gz",
+    "source_archive_sha256": "c62f1564c2b3bcf1a96a716f50debad034b30a902cfdb3fd84002d98fe3a2df6",
+    "private_receipt": "outputs/shian-ui-full-20261217/云端预览发布回执.json"
+  },
+  "deployment": {
+    "runtime": "Nginx HTTPS 静态文件",
+    "new_application_image": null,
+    "database_migrations": [],
+    "business_database_access": "未连接或修改业务数据库。只读请求既有应用健康接口。",
+    "recovery": "独立保存启用预览前的 www 配置。隔离候选通过 nginx -t。回退只撤下演示路由。"
+  },
+  "verification": {
+    "external_https": "返回 200，UTF-8 HTML，公网下载与本地及服务器 SHA-256 一致。",
+    "browser_widths_px": [390, 1440],
+    "end_to_end": [
+      "要货、分单、发货、签收、审核与对账",
+      "缺证补验、批次追溯、总部配送、少收补送及模拟票款"
+    ],
+    "existing_routes": "www 根路径仍临时跳转至正式站，正式站健康，应用、Worker、数据库和缓存容器 ID 保持一致。"
+  },
+  "distribution": "演示入口随本机回执保存。GitHub 同步发布记录和更新说明，演示文件、访问地址和服务器配置留在本机及授权的云服务器。"
+}
